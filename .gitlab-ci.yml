@@ -26,6 +26,7 @@ build-job:       # This job runs in the build stage, which runs first.
   image: maven:3.9-eclipse-temurin-25
   script:
     - mkdir -p .m2 && echo "$MAVEN_SETTINGS" > ".m2/settings.xml"
+    - cat .m2/settings.xml | wc -l
     - mvn --batch-mode install
   artifacts:
     paths:
