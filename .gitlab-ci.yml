@@ -27,7 +27,7 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
     - mkdir -p .m2 && echo "$MAVEN_SETTINGS" > ".m2/settings.xml"
     - cat .m2/settings.xml | wc -l
-    - mvn --batch-mode install
+    - mvn -s .m2/settings.xml --batch-mode install
   artifacts:
     paths:
       - colorful-client/target/colorful-client-1.0-SNAPSHOT.jar
