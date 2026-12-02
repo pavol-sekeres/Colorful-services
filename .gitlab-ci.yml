@@ -25,7 +25,8 @@ build-job:       # This job runs in the build stage, which runs first.
   stage: build
   image: maven:3.9-eclipse-temurin-25
   script:
-    - mvn --batch-mode --settings "$MAVEN_SETTINGS" install
+    - mkdir -p .m2 && echo "$MAVEN_SETTINGS" > ".m2/settings.xml"
+    - mvn --batch-mode install
   artifacts:
     paths:
       - colorful-client/target/colorful-client-1.0-SNAPSHOT.jar
