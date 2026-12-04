@@ -40,39 +40,6 @@ dockerize-job:
     - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile Dockerfile --destination $CI_REGISTRY_IMAGE/colorful-client:latest --build-arg MODULE_NAME=colorful-client
     - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile Dockerfile --destination $CI_REGISTRY_IMAGE/colorful-server:latest --build-arg MODULE_NAME=colorful-server
 
-
-.kaniko-image-build-template:
-  extends: .runner-package
-  image:
-    name: ${KANIKO_IMAGE}
-    entrypoint: [ "" ]
-  script:
-    - /kaniko/executor
-      --registry-mirror trusted.artifactory.devops.telekom.de/hub.docker.com
-      --context $CI_PROJECT_DIR
-      --build-arg BUILD_NO
-      --build-arg GIT_BRANCH
-      --build-arg GIT_HASH
-      --build-arg IMAGE_TAG
-      --build-arg IMAGE
-      --dockerfile $DOCKER_FILE
-      --destination $DESTINATION
-      --context $ARTIFACT_PATH
-
-.web-rest-module-docker-build:
-  extends: .kaniko-image-build-template
-  stage: package
-  variables:
-    DOCKER_FILE: Dockerfile
-    ARTIFACT_PATH: pbs-${WEB_REST_MODULE}/pbs-${WEB_REST_MODULE}-web-rest
-    IMAGE_NAME: pbs-${WEB_REST_MODULE}-web-rest
-    DESTINATION: ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${IMAGE_TAG}
-
-
-
-
-
-
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
