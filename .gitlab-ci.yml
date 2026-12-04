@@ -18,6 +18,7 @@
 
 stages:          # List of stages for jobs, and their order of execution
   - build
+  - dockerize
   - test
   - deploy
 
@@ -32,6 +33,12 @@ build-job:       # This job runs in the build stage, which runs first.
     paths:
       - colorful-client/target/colorful-client-1.0-SNAPSHOT.jar
       - colorful-server/target/colorful-server-1.0-SNAPSHOT.jar
+
+dockerize-job:
+  stage: dockerize
+  script:
+    - docker build -t colorful-client .
+    - docker build -t colorful-server .
 
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
