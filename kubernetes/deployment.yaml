@@ -66,6 +66,8 @@ spec:
           env:
             - name: SPRING_DATASOURCE_URL
               value: jdbc:sqlserver://host.docker.internal:1433;databaseName=ColorServerDb;encrypt=true;trustServerCertificate=true
+            - name: COLORFUL_SERVER_URL
+              value: http://colorful-server-service:80
           ports:
             - containerPort: 8080
               name: http-port
