@@ -18,9 +18,7 @@
 
 stages:          # List of stages for jobs, and their order of execution
   - build
-  - dockerize
-  - test
-  - deploy
+  - package
 
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
@@ -34,40 +32,19 @@ build-job:       # This job runs in the build stage, which runs first.
       - colorful-client/target/colorful-client-1.0-SNAPSHOT.jar
       - colorful-server/target/colorful-server-1.0-SNAPSHOT.jar
 
-.dockerize-job-template:
+.package-job-template:
   image: gcr.io/kaniko-project/executor:debug
   script:
     - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile Dockerfile --destination $CI_REGISTRY_IMAGE/$MODULE_NAME:latest --build-arg MODULE_NAME
 
-dockerize-client:
-  extends: .dockerize-job-template
-  stage: dockerize
+package-client:
+  extends: .package-job-template
+  stage: package
   variables:
     MODULE_NAME: colorful-client
 
-dockerize-server:
-  extends: .dockerize-job-template
-  stage: dockerize
+package-server:
+  extends: .package-job-template
+  stage: package
   variables:
     MODULE_NAME: colorful-server
-
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
-  script:
-    - echo "Running unit tests... This will take about 60 seconds."
-    - sleep 60
-    - echo "Code coverage is 90%"
-
-lint-test-job:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
-  script:
-    - echo "Linting code... This will take about 10 seconds."
-    - sleep 10
-    - echo "No lint issues found."
-
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  environment: production
-  script:
-    - echo "Deploying application..."
-    - echo "Application successfully deployed."

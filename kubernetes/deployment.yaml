@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: colorful-server-deployment
+  namespace: colorful
+  labels:
+    app: colorful-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: colorful-server
+  template:
+    metadata:
+      labels:
+        app: colorful-server
+    spec:
+      containers:
+        - name: colorful-server
+          image: registry.devops.telekom.de/pavol.sekeres/colorful-services/colorful-server:latest
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:sqlserver://host.docker.internal:1433;databaseName=ColorServerDb;encrypt=true;trustServerCertificate=true
+          ports:
+            - containerPort: 8080
+              name: http-port
+      imagePullSecrets:
+      - name: regcred
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: colorful-server-service
+  namespace: colorful
+spec:
+  selector:
+    app: colorful-server
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http-port
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: colorful-client-deployment
+  namespace: colorful
+  labels:
+    app: colorful-client
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: colorful-client
+  template:
+    metadata:
+      labels:
+        app: colorful-client
+    spec:
+      containers:
+        - name: colorful-client
+          image: registry.devops.telekom.de/pavol.sekeres/colorful-services/colorful-client:latest
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:sqlserver://host.docker.internal:1433;databaseName=ColorServerDb;encrypt=true;trustServerCertificate=true
+          ports:
+            - containerPort: 8080
+              name: http-port
+      imagePullSecrets:
+        - name: regcred
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: colorful-client-service
+  namespace: colorful
+spec:
+  selector:
+    app: colorful-client
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http-port
