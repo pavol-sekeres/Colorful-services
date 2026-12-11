@@ -1,4 +1,4 @@
-package eshop.client.color;
+package colorful.client.color;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

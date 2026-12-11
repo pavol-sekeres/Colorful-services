@@ -1,12 +1,12 @@
-package eshop.client;
+package colorful.server;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ColorfulClientApplication {
+public class ColorfulServerApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(ColorfulClientApplication.class, args);
+        SpringApplication.run(ColorfulServerApplication.class, args);
     }
 }

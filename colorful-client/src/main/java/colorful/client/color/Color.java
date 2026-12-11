@@ -1,4 +1,4 @@
-package eshop.client.color;
+package colorful.client.color;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Column;

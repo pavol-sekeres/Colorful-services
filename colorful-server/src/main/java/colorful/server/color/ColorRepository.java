@@ -1,4 +1,4 @@
-package eshop.client.color;
+package colorful.server.color;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
