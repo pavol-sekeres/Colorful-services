@@ -1,3 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: colorful
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,15 +22,14 @@ spec:
     spec:
       containers:
         - name: colorful-server
-          image: registry.devops.telekom.de/pavol.sekeres/colorful-services/colorful-server:latest
+          image: colorful-server:latest
+          imagePullPolicy: Never
           env:
             - name: SPRING_DATASOURCE_URL
               value: jdbc:sqlserver://host.docker.internal:1433;databaseName=ColorServerDb;encrypt=true;trustServerCertificate=true
           ports:
             - containerPort: 8080
               name: http-port
-      imagePullSecrets:
-      - name: regcred
 
 ---
 apiVersion: v1
@@ -62,7 +66,8 @@ spec:
     spec:
       containers:
         - name: colorful-client
-          image: registry.devops.telekom.de/pavol.sekeres/colorful-services/colorful-client:latest
+          imagePullPolicy: Never
+          image: colorful-client:latest
           env:
             - name: SPRING_DATASOURCE_URL
               value: jdbc:sqlserver://host.docker.internal:1433;databaseName=ColorServerDb;encrypt=true;trustServerCertificate=true
@@ -71,8 +76,6 @@ spec:
           ports:
             - containerPort: 8080
               name: http-port
-      imagePullSecrets:
-        - name: regcred
 
 ---
 apiVersion: v1
@@ -98,7 +101,7 @@ metadata:
     nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   rules:
-    - host: site.local
+    - host: site.colorful.local
       http:
         paths:
           - path: /
